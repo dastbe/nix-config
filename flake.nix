@@ -32,6 +32,12 @@
         darwin = true;
       };
 
+      darwinConfigurations.personal-mac-mini-m5-pro = mkSystem "personal-mac-mini-m5-pro" {
+        system = "aarch64-darwin";
+        user = "dastbe";
+        darwin = true;
+      };
+
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
     };
 }

@@ -23,12 +23,19 @@ in
     # bazelisk only installs `bazelisk`; expose it as `bazel` for scripts and
     # editors too, not just interactive shells.
     (pkgs.writeShellScriptBin "bazel" ''exec ${pkgs.bazelisk}/bin/bazelisk "$@"'')
+    # Linux VM with a Docker daemon, for kind. Started on demand:
+    # `colima start`.
+    pkgs.colima
     pkgs.difftastic
+    pkgs.docker-client
     pkgs.fd
     pkgs.go
     pkgs.gopls
     pkgs.htop
     pkgs.hyperfine
+    pkgs.kind
+    pkgs.kubectl
+    pkgs.kubernetes-helm
     pkgs.nil
     pkgs.ripgrep
     pkgs.rustup
@@ -71,6 +78,30 @@ in
       # Off for now: every session starts its own server, and each one asks
       # 1Password for CLI access. Flip back once it reads a service account.
       enableUnifi = false;
+
+      # What `rex skill setup` installs, generated here because settings.json
+      # is in the store. Its SessionStart hook tells each session which Rex
+      # session and block it runs in; its skill stub loads the guide from the
+      # installed rex CLI. Both carry the session-naming choice and must agree,
+      # or Rex reports its setup as out of date. Keep the text verbatim so
+      # `rex skill status` reports both current.
+      rexSessionNaming = false;
+      rexFlag = lib.optionalString (!rexSessionNaming) " --feature-session-naming=false";
+      rexSkill = ''
+        ---
+        name: rex
+        description: Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps.
+        metadata:
+          rex-stub: "2"
+        ---
+        <!-- Installed by "rex skill setup". Remove it with "rex skill remove". -->
+
+        Run `rex __internal skill${rexFlag}` and follow the guide it prints. The guide comes from
+        the installed Rex CLI, so it describes the commands available in that version.
+
+        If the command fails, the installed Rex version predates the guide. Start with
+        `rex whoami --json`, then use `rex --help` and `rex COMMAND --help`.
+      '';
 
       # Model, directory, the jj change at @, and subscription usage. Claude
       # Code pipes session JSON on stdin; rate_limits only appears for
@@ -134,15 +165,12 @@ in
           command = lib.getExe statusline;
         };
 
-        # What `rex skill setup` would add, if settings.json weren't in the
-        # store. Tells each session which Rex session and block it runs in.
-        # Keep the command verbatim so `rex skill status` reports it current.
         hooks.SessionStart = [
           {
             hooks = [
               {
                 type = "command";
-                command = "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'";
+                command = "/bin/sh -c 'rex __internal session-start --agent claude${rexFlag} 2>/dev/null || true'";
                 timeout = 5;
               }
             ];
@@ -153,6 +181,43 @@ in
       # The upstream plugin reads its settings from `/plugin config`; setting the
       # env directly keeps it declarative. The password stays in 1Password,
       # outside the nix store, and is read through the app integration.
+      # Pinned from nixpkgs and run locally. The token comes from gh's keychain
+      # login when the server starts, so it never lands in the store.
+      mcpServers.github.command = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "github-mcp";
+          runtimeInputs = [
+            pkgs.gh
+            pkgs.github-mcp-server
+          ];
+          text = ''
+            GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)
+            export GITHUB_PERSONAL_ACCESS_TOKEN
+            exec github-mcp-server stdio "$@"
+          '';
+        }
+      );
+
+      # Linear's hosted server. Claude Code runs the OAuth sign-in on first use
+      # (`/mcp`) and keeps the token in the keychain. This duplicates the
+      # claude.ai Linear connector's tools when both are on.
+      mcpServers.linear = {
+        type = "http";
+        url = "https://mcp.linear.app/mcp";
+      };
+
+      # The managed AWS MCP Server, through AWS's local proxy, which signs
+      # requests with the default credential chain (`aws login`, AWS_PROFILE).
+      # Read-only hides tools that may write until I need them.
+      mcpServers.aws = {
+        command = "${pkgs.uv}/bin/uvx";
+        args = [
+          "mcp-proxy-for-aws-cli==2.0.0"
+          "https://aws-mcp.us-east-1.api.aws/mcp"
+          "--read-only"
+        ];
+      };
+
       mcpServers.unifi-network = lib.mkIf enableUnifi {
         command = "${pkgs.uv}/bin/uvx";
         args = [ "unifi-network-mcp==0.43.1" ];
@@ -168,8 +233,11 @@ in
         };
       };
 
+      skills = {
+        rex = rexSkill;
+      }
       # The setup and support skills write config imperatively, so skip them.
-      skills = lib.mkIf enableUnifi {
+      // lib.optionalAttrs enableUnifi {
         unifi-network = "${unifiSkills}/unifi-network";
         network-health-check = "${unifiSkills}/network-health-check";
         firewall-auditor = "${unifiSkills}/firewall-auditor";
