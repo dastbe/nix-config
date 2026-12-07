@@ -1,4 +1,6 @@
 { pkgs, currentSystemUser, ... }: {
+  imports = [ ../services/home-assistant-vm.nix ];
+
   # Nix itself is installed and managed by Determinate Nix, so nix-darwin must
   # not manage the daemon or /etc/nix/nix.conf. Nix settings belong in
   # /etc/nix/nix.custom.conf (flakes are already enabled by Determinate).
