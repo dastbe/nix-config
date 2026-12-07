@@ -28,4 +28,10 @@
     bashInteractive
     zsh
   ];
+
+  # The Home Assistant VM (services/home-assistant-vm.nix) only runs while the
+  # Mac is awake, so never sleep, and power back on after an outage. FileVault
+  # still needs a password at boot before anything starts.
+  power.sleep.computer = "never";
+  power.restartAfterPowerFailure = true;
 }
