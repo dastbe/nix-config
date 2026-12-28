@@ -166,6 +166,11 @@ in
 
       settings = {
         theme = "dark";
+        # No Co-Authored-By trailer on commits, and no Claude Code footer on PRs.
+        attribution = {
+          commit = "";
+          pr = "";
+        };
         # Sessions work in per-session jj workspaces here (see
         # agent-conventions.md), whichever checkout they started in.
         permissions.additionalDirectories = [ "~/workplace/claude" ];
