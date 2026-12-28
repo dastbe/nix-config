@@ -7,7 +7,10 @@ let
   email = "dastbe@gmail.com";
 in
 {
-  imports = [ ./home/neovim ];
+  imports = [
+    ./home/ax.nix
+    ./home/neovim
+  ];
 
   # This value pins home-manager's defaults to the release this config was
   # first written against. Read the home-manager release notes before bumping.
@@ -19,7 +22,6 @@ in
 
   home.packages = [
     pkgs.awscli2
-    (pkgs.callPackage ../../packages/ax { })
     pkgs.bazelisk
     # bazelisk only installs `bazelisk`; expose it as `bazel` for scripts and
     # editors too, not just interactive shells.
