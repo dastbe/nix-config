@@ -51,17 +51,18 @@ when jj has no equivalent.
 - Use in-process subagents only for short, scoped lookups whose result
   comes straight back to you.
 
-## Workspaces: one per Linear issue
+## Workspaces: one per task
 
-Do the work for each Linear issue (see Work tracking below) in its own jj
-workspace under `~/workplace/claude/<workspace-name>`, not in the checkout
-the session started in. That checkout is the user's, and its working copy
+Do each non-trivial task in its own jj workspace under
+`~/workplace/claude/<workspace-name>`, not in the checkout the session
+started in. That checkout is the user's, and its working copy
 may hold their in-progress change.
 
-- Name the workspace `<repo>-<issue-key>` in lowercase (e.g.
-  `mono-das-123`). The repo prefix matters because the directory is shared
-  across repos, and one issue can touch more than one repo.
-- If a workspace for the issue already exists, continue in it rather than
+- Name the workspace `<repo>-<task>`, with a short lowercase slug for the
+  task (e.g. `mono-fix-login`). The repo prefix matters because the
+  directory is shared across repos, and one task can touch more than one
+  repo.
+- If a workspace for the task already exists, continue in it rather than
   creating another. Check with `jj workspace list`.
 - Otherwise, create it from the user's checkout of the repo with
   `jj workspace add ~/workplace/claude/<name> --name <name> --colocate -r <base>`,
@@ -97,11 +98,3 @@ The first line is `area: description`.
 Areas also shape how a repo is organized. If a change doesn't fit an
 existing area, or an area keeps collecting unrelated changes, that's a sign
 the code should move to its own path (and get its own area).
-
-## Work tracking: Linear
-
-Track work in Linear, team **Dastbe** (key `DAS`).
-
-- Before starting non-trivial work, find or create the issue for it.
-- Reference the issue in the commit body, e.g. `Refs: DAS-123`.
-- Update the issue's status as work lands, and link the pushed commits.
