@@ -13,6 +13,7 @@ via `lib/mksystem.nix`:
 | `flake.nix`, `flake.lock`       | inputs, outputs, formatter                |
 | `lib/`                          | helpers for building systems              |
 | `machines/<name>.nix`           | per-machine settings                      |
+| `packages/<name>/`              | packages that aren't in nixpkgs           |
 | `users/<user>/darwin.nix`       | per-user nix-darwin config (homebrew, fonts) |
 | `users/<user>/home-manager.nix` | per-user home-manager config (packages, programs) |
 | `users/<user>/agent-conventions.md` | user-level agent rules, installed as `~/.claude/CLAUDE.md` |
@@ -70,6 +71,7 @@ Every commit must build on its own. To publish a stack:
 | `flake`          | `flake.nix`, `flake.lock`                     |
 | `lib/mksystem`   | `lib/mksystem.nix`                            |
 | `<machine-name>` | `machines/<machine-name>.nix`                 |
+| `packages/<name>` | `packages/<name>/`                           |
 | `darwin`         | `users/<user>/darwin.nix`                     |
 | `home-manager`   | `users/<user>/home-manager.nix`               |
 | `claude-code`    | `programs.claude-code`, `users/<user>/agent-conventions.md` |

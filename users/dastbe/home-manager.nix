@@ -19,6 +19,7 @@ in
 
   home.packages = [
     pkgs.awscli2
+    (pkgs.callPackage ../../packages/ax { })
     pkgs.bazelisk
     # bazelisk only installs `bazelisk`; expose it as `bazel` for scripts and
     # editors too, not just interactive shells.
