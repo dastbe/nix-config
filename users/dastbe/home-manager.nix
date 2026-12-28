@@ -25,7 +25,17 @@ in
     (pkgs.writeShellScriptBin "bazel" ''exec ${pkgs.bazelisk}/bin/bazelisk "$@"'')
     # Linux VM with a Docker daemon, for kind. Started on demand:
     # `colima start`.
-    pkgs.colima
+    # Without krunkit: its gfxstream dependency fails to compile on darwin at
+    # nixpkgs dc6ea02 and isn't cached. colima only needs it for
+    # `--vm-type krunkit`. colima adds krunkit when it's available on the
+    # platform, so mark it unavailable. Drop this once gfxstream builds again.
+    (pkgs.colima.override {
+      krunkit = pkgs.krunkit.overrideAttrs (old: {
+        meta = old.meta // {
+          platforms = [ ];
+        };
+      });
+    })
     pkgs.difftastic
     pkgs.docker-client
     pkgs.fd
