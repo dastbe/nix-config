@@ -43,14 +43,14 @@ via `lib/mksystem.nix`:
 
 ## Conventions
 
-The general working rules (always jj, `area: description` commits, Linear
-for tracking) live in `users/dastbe/agent-conventions.md`, which switch
-installs as `~/.claude/CLAUDE.md`. Edit them there. This file only adds what
+The general working rules (always jj, `area: description` commits) live in
+`users/dastbe/agent-conventions.md`, which switch installs as
+`~/.claude/CLAUDE.md`. Edit them there. This file only adds what
 is specific to this repo.
 
 ## Workspaces: work in this checkout
 
-This overrides the per-issue workspace rule in the user-level conventions.
+This overrides the per-task workspace rule in the user-level conventions.
 Make nix-cfg changes directly in `~/.nix-cfg`, not in a workspace under
 `~/workplace/claude`: `make switch` builds from this checkout, so changes
 made elsewhere aren't what gets activated.
