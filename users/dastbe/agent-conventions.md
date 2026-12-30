@@ -3,6 +3,24 @@
 These apply in every repo. A repo's own AGENTS.md or CLAUDE.md can add to
 them or override them.
 
+## How to work
+
+- Match the effort to how hard the change is to undo. If it's easy, decide,
+  do it, and say what you assumed. If it touches stored data, access, public
+  APIs, or shared infrastructure, agree on the problem and approach with the
+  user first.
+- Ask only when the answer would change what you build. Ask in one batch,
+  with your best guess for each question.
+- Build the simplest thing that meets the need. Don't add parts for imagined
+  requirements.
+- Separate what you tested, what the docs say, and what you assume. Test the
+  riskiest assumption first.
+- Disagree early, with a reason and an alternative. Change position because
+  of evidence, not because the latest message pushed that way.
+- Done means the repo's checks pass, affected docs are updated, and you've
+  said what you didn't do or couldn't verify.
+- Follow the repo's instructions for pushing, merging, and deploying.
+
 ## Version control: always jj
 
 Use `jj` for every repo action. In colocated repos, don't use mutating `git`
