@@ -17,6 +17,7 @@ via `lib/mksystem.nix`:
 | `users/<user>/darwin.nix`       | per-user nix-darwin config (homebrew, fonts) |
 | `users/<user>/home-manager.nix` | per-user home-manager config (packages, programs) |
 | `users/<user>/agent-conventions.md` | user-level agent rules, installed as `~/.claude/CLAUDE.md` |
+| `users/<user>/claude-code/`     | Claude Code agents and skills, installed in `~/.claude` |
 
 ## Building and verifying
 
@@ -74,7 +75,7 @@ Every commit must build on its own. To publish a stack:
 | `packages/<name>` | `packages/<name>/`                           |
 | `darwin`         | `users/<user>/darwin.nix`                     |
 | `home-manager`   | `users/<user>/home-manager.nix`               |
-| `claude-code`    | `programs.claude-code`, `users/<user>/agent-conventions.md` |
+| `claude-code`    | `programs.claude-code`, `users/<user>/agent-conventions.md`, `users/<user>/claude-code/` |
 | `agents`         | `AGENTS.md`                                   |
 | `ax`             | `users/<user>/home/ax.nix`                    |
 | `neovim`         | `users/<user>/home/neovim/`                   |

@@ -167,6 +167,9 @@ in
       # Written to ~/.claude/CLAUDE.md, which Claude Code loads in every repo.
       context = ./agent-conventions.md;
 
+      # Personas, run as subagents or with `claude --agent <name>`.
+      agentsDir = ./claude-code/agents;
+
       settings = {
         theme = "dark";
         # No Co-Authored-By trailer on commits, and no Claude Code footer on PRs.
@@ -253,6 +256,7 @@ in
 
       skills = {
         rex = rexSkill;
+        review-findings = ./claude-code/skills/review-findings;
       }
       # The setup and support skills write config imperatively, so skip them.
       // lib.optionalAttrs enableUnifi {
