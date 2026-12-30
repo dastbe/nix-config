@@ -256,6 +256,7 @@ in
 
       skills = {
         rex = rexSkill;
+        launch-agent = ./claude-code/skills/launch-agent;
         review-findings = ./claude-code/skills/review-findings;
       }
       # The setup and support skills write config imperatively, so skip them.

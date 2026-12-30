@@ -38,18 +38,17 @@ when jj has no equivalent.
 
 ## Other agents
 
-- Run an agent as its own `claude` session, not an in-process subagent,
-  when it holds a role (an auditor, reviewer, or SME), runs a while, or
-  the user may want to watch or talk to it. In a Rex terminal
-  (`REX_SESSION` is set), start it in a new tab with
-  `rex window new -s "$REX_SESSION" <label> -c <dir> -- claude "Read <brief-file> and follow it."`,
-  or in a new session with `rex new` for unrelated work. Outside Rex, ask
-  the user where to start it.
-- Write the brief to a file, and have the agent report back with
-  SendMessage to your session's name. Keep the brief and its output files
-  outside the repo.
-- Use in-process subagents only for short, scoped lookups whose result
-  comes straight back to you.
+- Delegate to the personas in `~/.claude/agents` and the repo's
+  `.claude/agents`. They guide how a role works and don't limit what it can
+  do.
+- Run them as subagents by default. Use the `launch-agent` skill to start
+  one in its own Rex tab when the user wants to watch or talk to it, or it
+  must outlive this session.
+- Have the `reviewer` agent review every non-trivial code change. Fix each
+  `must` finding, then get a new review of the result.
+- Give an agent the goal, the workspace, and the documents that matter. Give
+  a reviewer the change and its intent, not your conclusions about it.
+- Keep briefs and agents' output files outside the repo.
 
 ## Workspaces: one per task
 
