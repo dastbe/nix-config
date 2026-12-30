@@ -86,6 +86,8 @@ may hold their in-progress change.
   where `<base>` is `trunk()` for new work (run `jj git fetch` first so
   it's current) or the tip of the stack you're extending. Then read, edit,
   build, and run jj from inside it.
+- Read the new workspace's `AGENTS.md` or `CLAUDE.md` before you start. The
+  checkout you came from may be behind, with outdated instructions.
 - Workspaces must be colocated with Git so git-aware tooling works in
   them; `--colocate` gives the workspace its own Git worktree. It needs the
   user's checkout to be colocated too. If it isn't, ask the user before
@@ -102,7 +104,8 @@ may hold their in-progress change.
 
 ## Commit messages: `area: description`
 
-The first line is `area: description`.
+Use the repo's documented format, or the one its history clearly follows.
+Otherwise, the first line is `area: description`.
 
 - `area` names the part of the repo the change touches, usually derived
   from its path (a directory, a file, or a component). Follow the areas a
