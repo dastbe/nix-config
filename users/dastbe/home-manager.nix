@@ -26,6 +26,7 @@ in
     # bazelisk only installs `bazelisk`; expose it as `bazel` for scripts and
     # editors too, not just interactive shells.
     (pkgs.writeShellScriptBin "bazel" ''exec ${pkgs.bazelisk}/bin/bazelisk "$@"'')
+    pkgs.buck2
     # Linux VM with a Docker daemon, for kind. Started on demand:
     # `colima start`.
     # Without krunkit: its gfxstream dependency fails to compile on darwin at
@@ -50,6 +51,8 @@ in
     pkgs.kubectl
     pkgs.kubernetes-helm
     pkgs.nil
+    # Generates Buck2 build files for third-party Rust crates.
+    pkgs.reindeer
     pkgs.ripgrep
     pkgs.rustup
   ]
