@@ -35,6 +35,7 @@
       "anomalyco/tap/hex"
       "linear"
       "slack"
+      "steam"
       "tailscale-app"
       "zed"
     ];
